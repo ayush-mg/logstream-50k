@@ -14,7 +14,7 @@ Pure Vanilla HTML5, CSS3, and ES6+ JavaScript virtualized log inspector built fo
 - **Safe XSS-Free Highlighting:** Uses `textContent` and `document.createTextNode` / `<mark>` splitting (`renderhighlighted`) — never `innerHTML`.
 - **Sticky Auto-Scroll & Jump to Latest (`J`):** Automatically pins to the latest row, pauses immediately on upward user scroll, and reveals `Jump to Latest (J)`.
 - **Severity Filtering, Keyword + Regex Search (`.*` / `R`), & Match Navigation:** Filters across historical and incoming logs by `ALL`, `INFO`, `WARN`, `ERROR`, `DEBUG`, supports invalid-regex error handling, and jumps directly to `Next` (`Enter`) / `Prev` (`Shift+Enter`) matches.
-- **Bonus & Visual Features:** Live `<canvas>` Error+Warn rate sparkline, Log Payload JSON Inspector with **Copy JSON** (click any row, `Esc` to close), Export Filtered Logs, Olive-Charcoal & Newsprint Bento with full-height Grid Overlay, Analog Film Noise Texture, Split-Text Hero + Text Scramble, 3D Tilt Telemetry Cards, Kodak Amber Ticker Tape, and Magnetic Cursor Ring.
+- **Bonus & Visual Features:** Live `<canvas>` Error+Warn rate sparkline, Log Payload JSON Inspector with **Copy JSON** (click any row, `Esc` to close), Export Filtered Logs, Warm Cream-Paper Swiss Print Bento with full-height 6-column Grid Overlay, Analog Film Noise Texture, Split-Text Hero + Text Scramble, toggleable **3D Stage** (`perspective(1400px)`), 3D Tilt Telemetry Cards, Espresso Ticker Tape, and Magnetic Cursor Ring.
 
 ---
 

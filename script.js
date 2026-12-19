@@ -15,9 +15,11 @@ const msgs=[
 "Heartbeat ack received from peer node",
 "Rate limit bucket replenished"
 ];
+const bentostage=document.getElementById("bentostage");
 const magcursor=document.getElementById("magcursor");
 const scrambletitle=document.getElementById("scrambletitle");
 const btnstream=document.getElementById("btnstream");
+const btn3d=document.getElementById("btn3d");
 const btnexport=document.getElementById("btnexport");
 const stattotal=document.getElementById("stattotal");
 const statfiltered=document.getElementById("statfiltered");
@@ -222,6 +224,7 @@ slot.filteredidx=fidx;
 slot.row.style.display="grid";
 slot.row.style.transform="translate3d(0,"+(fidx*rowheight)+"px,0)";
 slot.row.classList.toggle("activematch",fidx===activematchidx);
+slot.row.style.borderLeftColor=fidx===activematchidx?"#f59e0b":(item.level==="ERROR"?"rgba(239,68,68,0.65)":(item.level==="WARN"?"rgba(245,158,11,0.5)":"transparent"));
 slot.cidx.textContent="#"+item.id;
 slot.ctime.textContent=item.time;
 slot.clvl.textContent=item.level;
@@ -390,6 +393,10 @@ btnstream.addEventListener("click",()=>{
 streampaused=!streampaused;
 btnstream.setAttribute("aria-pressed",String(streampaused));
 btnstream.textContent=streampaused?"Resume Stream":"Pause Stream";
+});
+btn3d.addEventListener("click",()=>{
+const on=bentostage.classList.toggle("stage3d");
+btn3d.setAttribute("aria-pressed",String(on));
 });
 btnexport.addEventListener("click",exportlogs);
 lvlbtns.forEach((btn)=>{
