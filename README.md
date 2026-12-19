@@ -14,7 +14,7 @@ Pure Vanilla HTML5, CSS3, and ES6+ JavaScript virtualized log inspector built fo
 - **Safe XSS-Free Highlighting:** Uses `textContent` and `document.createTextNode` / `<mark>` splitting (`renderhighlighted`) — never `innerHTML`.
 - **Sticky Auto-Scroll & Jump to Latest (`J`):** Automatically pins to the latest row, pauses immediately on upward user scroll, and reveals `Jump to Latest (J)`.
 - **Severity Filtering, Keyword + Regex Search (`.*` / `R`), & Match Navigation:** Filters across historical and incoming logs by `ALL`, `INFO`, `WARN`, `ERROR`, `DEBUG`, supports invalid-regex error handling, and jumps directly to `Next` (`Enter`) / `Prev` (`Shift+Enter`) matches.
-- **Bonus & Visual Features:** Live `<canvas>` Error+Warn rate sparkline, Log Payload JSON Inspector (click any row, `Esc` to close), Export Filtered Logs, Swiss Graphite & Bone Bento grid with analog film noise texture, live scrolling ticker tape, text scramble on filter transitions, and magnetic cursor buttons.
+- **Bonus & Visual Features:** Live `<canvas>` Error+Warn rate sparkline, Log Payload JSON Inspector with **Copy JSON** (click any row, `Esc` to close), Export Filtered Logs, Olive-Charcoal & Newsprint Bento with full-height Grid Overlay, Analog Film Noise Texture, Split-Text Hero + Text Scramble, 3D Tilt Telemetry Cards, Kodak Amber Ticker Tape, and Magnetic Cursor Ring.
 
 ---
 
@@ -23,7 +23,7 @@ Pure Vanilla HTML5, CSS3, and ES6+ JavaScript virtualized log inspector built fo
 ### Question 01
 > *Show me how you update `.log-row` elements on scroll. Are you reusing a fixed pool of nodes or re-rendering the visible slice, and how do you guarantee it never goes above 60 nodes even if I zoom out?*
 
-In `script.js` (lines 58–75 and `renderwindow` at lines 204–230):
+In `script.js` (lines 60–77 and `renderwindow` at lines 206–232):
 
 1. **Fixed Pool of 48 Nodes:** On startup (`poolsize = 48`), we create exactly 48 `.log-row` elements once and store their child `<span>` references in `pool`. On scroll, `renderwindow()` never creates or destroys DOM nodes — it only updates `transform: translate3d(0, (fidx * 28) + "px", 0)` and `textContent` on the existing pool slots, hiding any unused slots with `display: none`.
 2. **Guaranteed `<= 60` Even When Zoomed Out:** `getvisiblerange()` (`script.js` lines 95–100) computes `start` and `end`, and `renderwindow()` hard-clamps the rendered count:
@@ -35,7 +35,7 @@ In `script.js` (lines 58–75 and `renderwindow` at lines 204–230):
 ### Question 02
 > *While 25 new logs are coming in every second, how does your code know the difference between me scrolling up and your own auto-scroll? Also, how does "Next Match" figure out the exact scrollTop when a level filter is turned on?*
 
-1. **User Scroll-Up vs. Auto-Scroll:** In `scrolltobottom()` (`script.js` lines 148–154), whenever the app scrolls programmatically, it sets `programmaticscroll = true` before assigning `viewport.scrollTop` and resets it in the next `requestAnimationFrame`. In the `scroll` listener (`script.js` lines 346–353):
+1. **User Scroll-Up vs. Auto-Scroll:** In `scrolltobottom()` (`script.js` lines 150–156), whenever the app scrolls programmatically, it sets `programmaticscroll = true` before assigning `viewport.scrollTop` and resets it in the next `requestAnimationFrame`. In the `scroll` listener (`script.js` lines 375–382):
    ```js
    if (!programmaticscroll) {
      const atbottom = viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - rowheight * 2;
@@ -44,7 +44,7 @@ In `script.js` (lines 58–75 and `renderwindow` at lines 204–230):
    }
    ```
    Thus programmatic auto-scrolls never clear `autoscroll`, whereas any upward user scroll immediately sets `autoscroll = false` and shows `Jump to Latest`.
-2. **Exact `scrollTop` for "Next Match" Under a Level Filter:** `rebuildfilter()` stores `matches` as indices into the **currently filtered array `filtered`** (not `alllogs`). When `jumpmatch(dir)` (`script.js` lines 242–253) runs, `targetfidx = matches[matchcursor]` is already the exact row index inside `filtered`, so it scrolls directly to:
+2. **Exact `scrollTop` for "Next Match" Under a Level Filter:** `rebuildfilter()` stores `matches` as indices into the **currently filtered array `filtered`** (not `alllogs`). When `jumpmatch(dir)` (`script.js` lines 244–255) runs, `targetfidx = matches[matchcursor]` is already the exact row index inside `filtered`, so it scrolls directly to:
    ```js
    viewport.scrollTop = Math.max(0, targetfidx * rowheight - viewport.clientHeight * 0.4);
    ```

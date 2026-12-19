@@ -8,24 +8,28 @@
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
+<div class="gridoverlay" aria-hidden="true">
+<span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="magcursor" id="magcursor" aria-hidden="true"></div>
 <div class="tickerwrap" aria-hidden="true">
 <div class="tickertrack">
-<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT RENDERING ·&nbsp;</span>
-<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT RENDERING ·&nbsp;</span>
+<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT ·&nbsp;</span>
+<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT ·&nbsp;</span>
 </div>
 </div>
 <main class="bento">
 <header class="cell headercell">
 <div class="titlewrap">
-<span class="kicker">TASK 04 // VIRTUALIZED TERMINAL</span>
-<h1 id="scrambletitle">LOGSTREAM 50K</h1>
+<span class="kicker">EDITION 04 // VIRTUALIZED TERMINAL</span>
+<h1 class="splithero" id="scrambletitle">Fifty thousand <em>events</em>, zero jank.</h1>
 </div>
 <div class="streamcontrols">
 <button type="button" class="magbtn primary" id="btnstream" aria-pressed="false" title="Pause or Resume Stream (Space)">Pause Stream</button>
 <button type="button" class="magbtn" id="btnexport" title="Export Filtered Logs">Export Logs</button>
 </div>
 </header>
-<section class="cell statcell" aria-label="Live Stream Telemetry">
+<section class="cell statcell tiltbox" aria-label="Live Stream Telemetry">
 <div class="statitem">
 <span class="slabel">TOTAL LOGS</span>
 <strong class="sval" id="stattotal">50,000</strong>
@@ -43,7 +47,7 @@
 <strong class="sval" id="statmatches">0 / 0</strong>
 </div>
 </section>
-<section class="cell sparkcell" aria-label="Live Error Rate Sparkline">
+<section class="cell sparkcell tiltbox" aria-label="Live Error Rate Sparkline">
 <div class="cellhead">
 <span class="slabel">ERROR + WARN RATE (LIVE)</span>
 <span class="rateval" id="rateval">0 / sec</span>
@@ -84,7 +88,10 @@
 <aside class="cell inspector" id="inspector" hidden aria-label="Log Detail Inspector">
 <div class="cellhead">
 <span class="slabel">LOG PAYLOAD INSPECTOR</span>
+<div class="streamcontrols">
+<button type="button" class="magbtn small" id="btncopyinsp">Copy JSON</button>
 <button type="button" class="magbtn small" id="btncloseinsp">Close (Esc)</button>
+</div>
 </div>
 <pre class="inspbody" id="inspbody"></pre>
 </aside>

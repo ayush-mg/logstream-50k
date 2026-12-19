@@ -15,6 +15,7 @@ const msgs=[
 "Heartbeat ack received from peer node",
 "Rate limit bucket replenished"
 ];
+const magcursor=document.getElementById("magcursor");
 const scrambletitle=document.getElementById("scrambletitle");
 const btnstream=document.getElementById("btnstream");
 const btnexport=document.getElementById("btnexport");
@@ -37,6 +38,7 @@ const loglayer=document.getElementById("loglayer");
 const btnjump=document.getElementById("btnjump");
 const inspector=document.getElementById("inspector");
 const inspbody=document.getElementById("inspbody");
+const btncopyinsp=document.getElementById("btncopyinsp");
 const btncloseinsp=document.getElementById("btncloseinsp");
 const alllogs=[];
 let filtered=[];
@@ -266,13 +268,13 @@ const y=h-4-(sparkhistory[i]/maxv)*(h-10);
 if(i===0)sctx.moveTo(x,y);
 else sctx.lineTo(x,y);
 }
-sctx.strokeStyle="#b91c1c";
+sctx.strokeStyle="#c84b31";
 sctx.lineWidth=2;
 sctx.stroke();
 sctx.lineTo(w,h);
 sctx.lineTo(0,h);
 sctx.closePath();
-sctx.fillStyle="rgba(185,28,28,0.12)";
+sctx.fillStyle="rgba(200,75,49,0.14)";
 sctx.fill();
 }
 function streamtick(){
@@ -321,16 +323,43 @@ el.textContent=finaltext;
 },28);
 }
 function initmagnetic(){
-document.querySelectorAll(".magbtn").forEach((btn)=>{
+window.addEventListener("pointermove",(e)=>{
+magcursor.style.transform="translate3d("+(e.clientX-13)+"px,"+(e.clientY-13)+"px,0)";
+});
+document.querySelectorAll(".magbtn,.lvlbtn,.jumpbtn").forEach((btn)=>{
+btn.addEventListener("mouseenter",()=>magcursor.classList.add("snap"));
 btn.addEventListener("mousemove",(e)=>{
 const r=btn.getBoundingClientRect();
-const dx=(e.clientX-(r.left+r.width*0.5))*0.18;
-const dy=(e.clientY-(r.top+r.height*0.5))*0.18;
+const dx=(e.clientX-(r.left+r.width*0.5))*0.24;
+const dy=(e.clientY-(r.top+r.height*0.5))*0.24;
 btn.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)";
 });
 btn.addEventListener("mouseleave",()=>{
+magcursor.classList.remove("snap");
 btn.style.transform="none";
 });
+});
+document.querySelectorAll(".tiltbox").forEach((box)=>{
+box.addEventListener("mousemove",(e)=>{
+const r=box.getBoundingClientRect();
+const px=(e.clientX-r.left)/r.width-0.5;
+const py=(e.clientY-r.top)/r.height-0.5;
+box.style.transform="perspective(800px) rotateX("+(-py*5).toFixed(2)+"deg) rotateY("+(px*5).toFixed(2)+"deg)";
+});
+box.addEventListener("mouseleave",()=>{
+box.style.transform="none";
+});
+});
+}
+function runsplitreveal(){
+const words=scrambletitle.textContent.split(" ");
+scrambletitle.textContent="";
+words.forEach((w,idx)=>{
+const span=document.createElement(w==="events,"?"em":"span");
+span.className="splitword";
+span.style.animationDelay=(idx*65)+"ms";
+span.textContent=w+(idx<words.length-1?" ":"");
+scrambletitle.appendChild(span);
 });
 }
 function exportlogs(){
@@ -367,7 +396,7 @@ lvlbtns.forEach((btn)=>{
 btn.addEventListener("click",()=>{
 activelevel=btn.dataset.level;
 lvlbtns.forEach((b)=>b.classList.toggle("active",b===btn));
-scrambletext(scrambletitle,activelevel==="ALL"?"LOGSTREAM 50K":"LOGSTREAM // "+activelevel);
+scrambletext(scrambletitle,activelevel==="ALL"?"Fifty thousand events, zero jank.":"Filtering stream // "+activelevel);
 rebuildfilter();
 });
 });
@@ -390,6 +419,15 @@ if(!slot||slot.filteredidx<0)return;
 const item=filtered[slot.filteredidx];
 inspbody.textContent=JSON.stringify(item,null,2);
 inspector.hidden=false;
+});
+btncopyinsp.addEventListener("click",()=>{
+if(navigator.clipboard&&inspbody.textContent){
+navigator.clipboard.writeText(inspbody.textContent).catch(()=>{});
+btncopyinsp.textContent="Copied";
+setTimeout(()=>{
+btncopyinsp.textContent="Copy JSON";
+},1200);
+}
 });
 btncloseinsp.addEventListener("click",()=>{
 inspector.hidden=true;
@@ -424,9 +462,9 @@ btnregex.click();
 window.addEventListener("resize",schedulerender);
 generateinitial(50000);
 initmagnetic();
+runsplitreveal();
 rebuildfilter();
 drawsparkline();
-scrambletext(scrambletitle,"LOGSTREAM 50K");
 setInterval(streamtick,200);
 setInterval(()=>{
 sparkhistory.push(cursecerrors);
