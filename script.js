@@ -16,6 +16,8 @@ const msgs=[
 "Rate limit bucket replenished"
 ];
 const bentostage=document.getElementById("bentostage");
+const livebadge=document.getElementById("livebadge");
+const scrollribbon=document.getElementById("scrollribbon");
 const magcursor=document.getElementById("magcursor");
 const scrambletitle=document.getElementById("scrambletitle");
 const btnstream=document.getElementById("btnstream");
@@ -233,6 +235,9 @@ slot.csvc.textContent=item.service;
 renderhighlighted(slot.cmsg,item.message);
 }
 statdom.textContent=count+" / 60";
+const maxscroll=Math.max(1,viewport.scrollHeight-viewport.clientHeight);
+const pct=Math.min(100,Math.max(0,Math.round((viewport.scrollTop/maxscroll)*100)));
+scrollribbon.style.width=pct+"%";
 }
 function schedulerender(){
 if(renderpending)return;
@@ -393,6 +398,8 @@ btnstream.addEventListener("click",()=>{
 streampaused=!streampaused;
 btnstream.setAttribute("aria-pressed",String(streampaused));
 btnstream.textContent=streampaused?"Resume Stream":"Pause Stream";
+livebadge.classList.toggle("paused",streampaused);
+livebadge.lastChild.textContent=streampaused?"PAUSED":"LIVE 25/S";
 });
 btn3d.addEventListener("click",()=>{
 const on=bentostage.classList.toggle("stage3d");
