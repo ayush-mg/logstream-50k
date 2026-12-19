@@ -5,7 +5,21 @@ Pure Vanilla HTML5, CSS3, and ES6+ JavaScript virtualized log inspector built fo
 ## Live Demo & Repository
 
 - **Repository:** https://github.com/ayush-mg/logstream-50k
-- **Live Demo (Vercel):** _TBD after Vercel deployment_
+- **Live Demo (Vercel):** https://logstream-50k.vercel.app/
+
+## Screenshots
+
+### 1. Live 50,000+ Log Stream, Sparkline & 48-Node Virtualizer
+
+![LogStream 50K Live Stream](screenshot-stream.png)
+
+### 2. Severity Filter, Regex Search & JSON Payload Inspector
+
+![LogStream 50K Filter and Inspector](screenshot-filter.png)
+
+### 3. 3D Perspective Stage, Scroll Ribbon & Jump to Latest
+
+![LogStream 50K 3D Stage](screenshot-3dstage.png)
 
 ## Virtualization & Performance Architecture
 
