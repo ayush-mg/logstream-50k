@@ -1,16 +1,94 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Challenge 4 (Moderate - 200 pts)</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogStream 50K — Virtualized Log Inspector</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="app">
-    <h1>Challenge 4 (Moderate - 200 pts)</h1>
-    <p>Starter template ready.</p>
-  </main>
-  <script src="script.js"></script>
+<div class="noise" aria-hidden="true"></div>
+<div class="tickerwrap" aria-hidden="true">
+<div class="tickertrack">
+<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT RENDERING ·&nbsp;</span>
+<span>LOGSTREAM 50K // WINDOWED VIRTUALIZATION · HARD DOM CAP &lt;= 60 NODES · 25 EVENTS/SEC · ZERO-JANK · SAFE TEXTCONTENT RENDERING ·&nbsp;</span>
+</div>
+</div>
+<main class="bento">
+<header class="cell headercell">
+<div class="titlewrap">
+<span class="kicker">TASK 04 // VIRTUALIZED TERMINAL</span>
+<h1 id="scrambletitle">LOGSTREAM 50K</h1>
+</div>
+<div class="streamcontrols">
+<button type="button" class="magbtn primary" id="btnstream" aria-pressed="false" title="Pause or Resume Stream (Space)">Pause Stream</button>
+<button type="button" class="magbtn" id="btnexport" title="Export Filtered Logs">Export Logs</button>
+</div>
+</header>
+<section class="cell statcell" aria-label="Live Stream Telemetry">
+<div class="statitem">
+<span class="slabel">TOTAL LOGS</span>
+<strong class="sval" id="stattotal">50,000</strong>
+</div>
+<div class="statitem">
+<span class="slabel">FILTERED</span>
+<strong class="sval" id="statfiltered">50,000</strong>
+</div>
+<div class="statitem">
+<span class="slabel">ACTIVE DOM (.log-row)</span>
+<strong class="sval" id="statdom">0 / 60</strong>
+</div>
+<div class="statitem">
+<span class="slabel">MATCHES</span>
+<strong class="sval" id="statmatches">0 / 0</strong>
+</div>
+</section>
+<section class="cell sparkcell" aria-label="Live Error Rate Sparkline">
+<div class="cellhead">
+<span class="slabel">ERROR + WARN RATE (LIVE)</span>
+<span class="rateval" id="rateval">0 / sec</span>
+</div>
+<canvas id="sparkcanvas" width="320" height="54" aria-label="Error rate sparkline"></canvas>
+</section>
+<section class="cell filtercell" aria-label="Severity and Search Controls">
+<div class="levelbar" role="group" aria-label="Severity Filter">
+<button type="button" class="lvlbtn active" data-level="ALL">ALL</button>
+<button type="button" class="lvlbtn" data-level="INFO">INFO</button>
+<button type="button" class="lvlbtn" data-level="WARN">WARN</button>
+<button type="button" class="lvlbtn" data-level="ERROR">ERROR</button>
+<button type="button" class="lvlbtn" data-level="DEBUG">DEBUG</button>
+</div>
+<div class="searchbar">
+<input type="search" id="searchinput" placeholder="Search logs... ( / to focus )" autocomplete="off" spellcheck="false" aria-label="Search logs">
+<button type="button" class="magbtn small" id="btnregex" aria-pressed="false" title="Toggle Regex Search (R)">.*</button>
+<button type="button" class="magbtn small" id="btnprev" title="Previous Match (Shift+Enter)">Prev</button>
+<button type="button" class="magbtn small" id="btnnext" title="Next Match (Enter)">Next</button>
+</div>
+<p class="regexerr" id="regexerr" hidden>Invalid regular expression</p>
+</section>
+<section class="cell terminalcell" aria-label="Virtualized Log Viewport">
+<div class="logheader">
+<span>INDEX</span>
+<span>TIMESTAMP</span>
+<span>LEVEL</span>
+<span>SERVICE</span>
+<span>MESSAGE</span>
+</div>
+<div class="viewport" id="viewport" tabindex="0" aria-label="Log output">
+<div class="spacer" id="spacer">
+<div class="loglayer" id="loglayer"></div>
+</div>
+</div>
+<button type="button" class="jumpbtn" id="btnjump" hidden>Jump to Latest (J)</button>
+</section>
+<aside class="cell inspector" id="inspector" hidden aria-label="Log Detail Inspector">
+<div class="cellhead">
+<span class="slabel">LOG PAYLOAD INSPECTOR</span>
+<button type="button" class="magbtn small" id="btncloseinsp">Close (Esc)</button>
+</div>
+<pre class="inspbody" id="inspbody"></pre>
+</aside>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
